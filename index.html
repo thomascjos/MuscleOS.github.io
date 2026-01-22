@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>MuscleOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Chakra+Petch:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet"> 
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              'neon-green': 'var(--color-primary)',
+              'neon-cyan': 'var(--color-secondary)',
+              'neon-pink': 'var(--color-accent)',
+              'neon-purple': 'var(--color-tertiary)',
+              'neon-orange': 'var(--color-highlight)',
+              'neon-yellow': 'var(--color-warning)',
+              'grid-line': 'var(--color-grid)',
+              'bg-base': 'var(--color-bg)',
+              'panel': 'var(--color-panel)',
+            },
+            fontFamily: {
+              mono: ['"Rajdhani"', 'sans-serif'],
+              header: ['"Chakra Petch"', 'sans-serif'],
+              retro: ['"VT323"', 'monospace'],
+            },
+            boxShadow: {
+              'neon': '0 0 5px var(--color-primary), 0 0 10px var(--color-primary)',
+              'neon-pink': '0 0 5px var(--color-accent), 0 0 10px var(--color-accent)',
+              'neon-cyan': '0 0 5px var(--color-secondary), 0 0 10px var(--color-secondary)',
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+      :root {
+        /* Default (System 84) */
+        --color-primary: #39ff14;
+        --color-secondary: #00ffff;
+        --color-accent: #ff00ff;
+        --color-tertiary: #bf00ff;
+        --color-highlight: #ff5f1f;
+        --color-warning: #ffff00;
+        --color-grid: rgba(255, 0, 255, 0.15);
+        --color-bg: #050505;
+        --color-panel: rgba(20, 20, 20, 0.8);
+      }
+
+      /* Monochrome */
+      .theme-monochrome {
+        --color-primary: #ffffff;
+        --color-secondary: #d4d4d4;
+        --color-accent: #808080;
+        --color-tertiary: #a0a0a0;
+        --color-highlight: #ffffff;
+        --color-warning: #e5e5e5;
+        --color-grid: rgba(255, 255, 255, 0.1);
+        --color-bg: #000000;
+        --color-panel: rgba(30, 30, 30, 0.9);
+      }
+
+      /* Miami Vice */
+      .theme-miami {
+        --color-primary: #00ffff; /* Cyan */
+        --color-secondary: #ff69b4; /* Hot Pink */
+        --color-accent: #ffffff; /* White */
+        --color-tertiary: #9400d3; /* Violet */
+        --color-highlight: #ffcc00; /* Sunset Yellow */
+        --color-warning: #ff00ff;
+        --color-grid: rgba(0, 255, 255, 0.2);
+        --color-bg: #1a0b2e; /* Deep Purple */
+        --color-panel: rgba(40, 20, 60, 0.8);
+      }
+
+      /* Analog (Brutalist/Retro) */
+      .theme-analog {
+        --color-primary: #d6cfc7; /* Bone */
+        --color-secondary: #c17c59; /* Clay */
+        --color-accent: #5e5e5e; /* Dark Grey */
+        --color-tertiary: #8c8681; /* Taupe */
+        --color-highlight: #a63d40; /* Faded Red */
+        --color-warning: #e9b44c; /* Mustard */
+        --color-grid: rgba(100, 100, 100, 0.1);
+        --color-bg: #2b2b2b; /* Charcoal */
+        --color-panel: rgba(50, 50, 50, 0.9);
+      }
+
+      /* Forest */
+      .theme-forest {
+        --color-primary: #4ade80; /* Leaf Green */
+        --color-secondary: #fcd34d; /* Sunlight */
+        --color-accent: #a3e635; /* Lime */
+        --color-tertiary: #166534; /* Dark Green */
+        --color-highlight: #ea580c; /* Fox Orange */
+        --color-warning: #854d0e; /* Bark */
+        --color-grid: rgba(74, 222, 128, 0.1);
+        --color-bg: #0f1f0f; /* Deep Forest */
+        --color-panel: rgba(20, 40, 20, 0.85);
+      }
+
+      /* Red Mode (Virtual Boy) */
+      .theme-red {
+        --color-primary: #ff0000;
+        --color-secondary: #ff3333;
+        --color-accent: #cc0000;
+        --color-tertiary: #990000;
+        --color-highlight: #ff6666;
+        --color-warning: #ff0000;
+        --color-grid: rgba(255, 0, 0, 0.2);
+        --color-bg: #100000;
+        --color-panel: rgba(40, 0, 0, 0.9);
+      }
+
+      body {
+        background-color: var(--color-bg);
+        color: #e0e0e0;
+        font-family: 'Rajdhani', sans-serif;
+        overflow: hidden; 
+        transition: background-color 0.5s ease;
+      }
+      .font-header {
+        font-family: 'Chakra Petch', sans-serif;
+      }
+      .crt-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+        background-size: 100% 2px, 3px 100%;
+        pointer-events: none;
+        z-index: 9999;
+      }
+      .grid-bg {
+        background-image: 
+          linear-gradient(to right, var(--color-grid) 1px, transparent 1px),
+          linear-gradient(to bottom, var(--color-grid) 1px, transparent 1px);
+        background-size: 40px 40px;
+        perspective: 500px;
+      }
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--color-bg);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #333; 
+        border-radius: 3px;
+        transition: background 0.3s;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--color-primary); 
+      }
+      
+      input[type=number]::-webkit-inner-spin-button, 
+      input[type=number]::-webkit-outer-spin-button { 
+        -webkit-appearance: none; 
+        margin: 0; 
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "@google/genai": "https://esm.sh/@google/genai@^1.38.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.562.0",
+    "recharts": "https://esm.sh/recharts@^3.7.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <div class="crt-overlay"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
